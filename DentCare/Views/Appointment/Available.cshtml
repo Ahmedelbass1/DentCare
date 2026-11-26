@@ -1,0 +1,293 @@
+﻿@model DentCare.ViewModels.AvailableAppointmentsViewModel
+
+@{
+    ViewData["Title"] = "Available Appointments";
+
+    var availableAppointments = Model.Appointments
+        .Where(a => !a.IsBooked && a.StartTime > DateTime.Now)
+        .GroupBy(a => a.StartTime.Date)
+        .OrderBy(g => g.Key)
+        .ToList();
+}
+
+<div class="container-fluid py-5">
+
+    <div class="container">
+
+        <!-- Booking Messages -->
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success text-center alert-dismissible fade show mb-4"
+                 role="alert">
+
+                <i class="fa fa-check-circle me-2"></i>
+
+                @TempData["SuccessMessage"]
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert">
+                </button>
+
+            </div>
+        }
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger text-center alert-dismissible fade show mb-4"
+                 role="alert">
+
+                <i class="fa fa-exclamation-circle me-2"></i>
+
+                @TempData["ErrorMessage"]
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert">
+                </button>
+
+            </div>
+        }
+
+
+        <!-- Doctor Information -->
+
+        <div class="bg-light rounded p-4 mb-5">
+
+            <div class="row align-items-center">
+
+                <div class="col-md-3 text-center">
+
+                    <img src="@Model.Doctor.PhotoUrl"
+                         class="img-fluid rounded"
+                         style="width:180px;height:180px;object-fit:cover;"
+                         alt="@Model.Doctor.Name">
+
+                </div>
+
+                <div class="col-md-9">
+
+                    <h2 class="text-dark mb-3">
+                        @Model.Doctor.Name
+                    </h2>
+
+                    <h5 class="text-primary mb-3">
+                        @Model.Doctor.Specialization
+                    </h5>
+
+                    <p class="mb-0">
+
+                        <i class="fa fa-phone-alt text-primary me-2"></i>
+
+                        @Model.Doctor.PhoneNumber
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Page Title -->
+
+        <div class="text-center mb-5">
+
+            <h5 class="text-primary text-uppercase">
+                Book Your Visit
+            </h5>
+
+            <h1 class="text-dark">
+                Available Appointments
+            </h1>
+
+            <p class="text-muted">
+                Select a day to view available appointments.
+            </p>
+
+        </div>
+
+
+        <!-- Available Days -->
+        @if (availableAppointments.Any())
+        {
+            <div class="row justify-content-center">
+
+                <div class="col-lg-10">
+
+                    @foreach (var day in availableAppointments)
+                    {
+                        var dayId = $"day-{day.Key:yyyyMMdd}";
+
+                        <div class="mb-3">
+
+                            <!-- Day Button -->
+
+                            <button class="btn btn-light w-100 text-start p-4 day-card collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#@dayId"
+                                    aria-expanded="false"
+                                    aria-controls="@dayId">
+
+                                <div class="d-flex justify-content-between align-items-center">
+
+                                    <div>
+
+                                        <h5 class="text-dark mb-2">
+
+                                            <i class="fa fa-calendar-alt text-primary me-2"></i>
+
+                                            @day.Key.ToString("dddd, dd MMMM yyyy")
+
+                                        </h5>
+
+                                        <span class="text-muted">
+
+                                            @day.Count() Available Appointments
+
+                                        </span>
+
+                                    </div>
+
+                                    <i class="fa fa-chevron-down text-primary arrow-icon"></i>
+
+                                </div>
+
+                            </button>
+
+
+                            <!-- Appointments of Selected Day -->
+
+                            <div class="collapse" id="@dayId">
+
+                                <div class="bg-white rounded p-4">
+
+                                    <div class="row g-3">
+
+                                        @foreach (var appointment in day.OrderBy(a => a.StartTime))
+                                        {
+                                            <div class="col-lg-3 col-md-4 col-sm-6">
+
+                                                <a asp-controller="Appointment"
+                                                   asp-action="Register"
+                                                   asp-route-appointmentId="@appointment.Id"
+                                                   class="text-decoration-none">
+
+                                                    <div class="bg-light rounded p-4 text-center appointment-card">
+
+                                                        <i class="fa fa-clock text-primary fa-2x mb-3"></i>
+
+                                                        <h5 class="text-dark mb-2">
+
+                                                            @appointment.StartTime.ToString("hh:mm tt")
+
+                                                        </h5>
+
+                                                        <span class="text-primary">
+                                                            Available
+                                                        </span>
+
+                                                    </div>
+
+                                                </a>
+
+                                            </div>
+                                        }
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                    }
+
+                </div>
+
+            </div>
+        }
+        else
+        {
+            <div class="text-center bg-light rounded p-5">
+
+                <i class="fa fa-calendar-times text-primary fa-3x mb-3"></i>
+
+                <h4 class="text-dark">
+                    No Available Appointments
+                </h4>
+
+                <p class="text-muted mb-0">
+                    There are currently no available appointments for this doctor.
+                </p>
+
+            </div>
+        }
+
+
+        <!-- Back Button -->
+
+        <div class="mt-4">
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="btn btn-primary py-3 px-5">
+
+                Back to Doctors
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<style>
+
+    /* Day Card */
+
+    .day-card {
+        border: 2px solid transparent;
+        border-radius: 8px;
+        transition: 0.3s;
+    }
+
+        .day-card:hover {
+            border-color: #06A3DA;
+            background-color: #ffffff !important;
+        }
+
+        .day-card:focus {
+            box-shadow: none;
+        }
+
+    /* Arrow Animation */
+
+    .arrow-icon {
+        transition: transform 0.3s;
+    }
+
+    .day-card:not(.collapsed) .arrow-icon {
+        transform: rotate(180deg);
+    }
+
+    /* Appointment Card */
+
+    .appointment-card {
+        border: 2px solid transparent;
+        transition: 0.3s;
+        cursor: pointer;
+    }
+
+        .appointment-card:hover {
+            border-color: #06A3DA;
+            background-color: #ffffff !important;
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+</style>

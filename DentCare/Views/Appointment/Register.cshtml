@@ -1,0 +1,140 @@
+﻿@model DentCare.Models.DoctorAppointment
+
+@{
+    ViewData["Title"] = "Book Appointment";
+}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-7">
+
+            <div class="bg-light rounded p-5">
+
+                <div class="text-center mb-4">
+
+                    <h5 class="text-primary text-uppercase">
+                        Appointment Booking
+                    </h5>
+
+                    <h2 class="text-dark">
+                        Complete Your Booking
+                    </h2>
+
+                </div>
+
+                <!-- Doctor Information -->
+
+                <div class="text-center mb-4">
+
+                    <img src="@Model.Doctor.PhotoUrl"
+                         class="rounded-circle mb-3"
+                         style="width:120px;height:120px;object-fit:cover;">
+
+                    <h4>@Model.Doctor.Name</h4>
+
+                    <p class="text-primary">
+                        @Model.Doctor.Specialization
+                    </p>
+
+                </div>
+
+                <!-- Selected Appointment -->
+
+                <div class="bg-white rounded p-4 mb-4">
+
+                    <h5 class="text-dark mb-3">
+                        Selected Appointment
+                    </h5>
+
+                    <p class="mb-2">
+                        <i class="fa fa-calendar text-primary me-2"></i>
+
+                        @Model.StartTime.ToString("dddd, dd MMMM yyyy")
+                    </p>
+
+                    <p class="mb-0">
+                        <i class="fa fa-clock text-primary me-2"></i>
+
+                        @Model.StartTime.ToString("hh:mm tt")
+                    </p>
+
+                </div>
+
+                <!-- Registration Form -->
+
+                <form asp-controller="Appointment"
+                      asp-action="Register"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden"
+                           name="appointmentId"
+                           value="@Model.Id" />
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Full Name
+                        </label>
+
+                        <input type="text"
+                               name="FullName"
+                               class="form-control border-0 bg-white"
+                               placeholder="Enter your full name"
+                               maxlength="150"
+                               required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            National ID
+                        </label>
+
+                        <input type="text"
+                               name="NationalId"
+                               class="form-control border-0 bg-white"
+                               placeholder="Enter your national ID"
+                               minlength="14"
+                               maxlength="14"
+                               pattern="[0-9]{14}"
+                               inputmode="numeric"
+                               required>
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label class="form-label">
+                            Phone Number
+                        </label>
+
+                        <input type="tel"
+                               name="PhoneNumber"
+                               class="form-control border-0 bg-white"
+                               placeholder="Enter your phone number"
+                               maxlength="20"
+                               required>
+
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary w-100 py-3">
+
+                        Confirm Appointment
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

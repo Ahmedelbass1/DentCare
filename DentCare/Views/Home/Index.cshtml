@@ -1,0 +1,69 @@
+﻿<!-- Team Start -->
+
+<div class="container-fluid py-5">
+    <div class="container">
+        <div class="row g-5">
+
+            <!-- Section Title -->
+            <div class="col-lg-4 wow slideInUp" data-wow-delay="0.1s">
+                <div class="section-title bg-light rounded h-100 p-5">
+
+                    <h5 class="position-relative d-inline-block text-primary text-uppercase">
+                        Our Medical Center
+                    </h5>
+
+                    <h1 class="display-6 mb-4">
+                        A Multispecialty Medical Center
+                    </h1>
+
+                    
+
+                </div>
+            </div>
+
+            <!-- Doctor 1 -->
+            @foreach (var item in Model)
+            {
+                <div class="col-lg-4 wow slideInUp" data-wow-delay="0.3s">
+                    <div class="team-item">
+
+                        <div class="position-relative rounded-top">
+                            <img class="img-fluid rounded-top w-100"
+                                 src="images\Customer\@item.PhotoUrl" alt="Doctor">
+                        </div>
+
+                        <div class="team-text position-relative bg-light text-center rounded-bottom p-4">
+
+                            <h4 class="mb-2">@item.Name</h4>
+
+                            <p class="text-primary mb-2">
+                                @item.Specialization
+                            </p>
+
+                            <p class="mb-0">
+                                <i class="fa fa-phone-alt text-primary me-2"></i>
+                                @item.PhoneNumber
+                            </p>
+
+                        </div>
+
+                        <div class="text-center mt-3">
+
+                            <a asp-controller="Appointment"
+                               asp-action="Available"
+                               asp-route-doctorId="@item.Id"
+                               class="btn btn-primary py-3 px-5">
+
+                                Appointment
+
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<!-- Team End -->
+
